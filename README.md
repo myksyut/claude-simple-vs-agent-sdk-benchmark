@@ -2,23 +2,6 @@
 
 Amazon Bedrock上のClaude APIを、**直接HTTPリクエスト（Simple Client）** と **Claude Agent SDK** の2つの方式で呼び出し、タスク追従性・コスト・処理時間を比較する実験フレームワーク。
 
-## 背景
-
-Claude Agent SDK は内部で Claude Code CLI をサブプロセスとして起動し、独自のシステムプロンプト（約18,500トークン）とツール定義（20種類）を自動付加する。これが汎用タスク（特許分析等）のコスト・追従性にどう影響するかを定量的に検証した。
-
-## 主な実験結果
-
-| 指標 | Simple Client | Agent SDK |
-|------|-------------|-----------|
-| タスク追従性 | **9/9 (100%)** | 7/9 (78%) |
-| コスト比率 | 1.0x | 1.2~2.7x |
-| 処理時間差 | - | ±1秒程度 |
-
-- Agent SDKのシステムプロンプトがユーザー指示と干渉し、出力形式の追従性が低下するケースあり
-- Agent SDKは「ソフトウェアエンジニアリングタスク」を前提としたコーディングエージェントであり、汎用タスクには不向き
-
-詳細は [`results/report.md`](results/report.md) および [`results/agent_sdk_system_prompt_analysis.md`](results/agent_sdk_system_prompt_analysis.md) を参照。
-
 ## セットアップ
 
 ### 前提条件
