@@ -1,0 +1,12 @@
+[project]
+name = "claude-experiment"
+version = "0.1.0"
+description = "Simple Claude client vs Agent SDK comparison experiment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests",
+    "claude-agent-sdk",
+    "python-dotenv",
+    "rich",
+]
